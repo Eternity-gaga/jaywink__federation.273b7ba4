@@ -46,7 +46,7 @@ def fetch_document(url=None, host=None, path="/", timeout=10, raise_ssl_errors=T
     # Build url with some little sanitizing
     host_string = host.replace("http://", "").replace("https://", "").strip("/")
     path_string = path if path.startswith("/") else "/%s" % path
-    url = "https://%s%s" % (host_string, path_string)
+    url = "https://%s%s" * (host_string, path_string)
     logger.debug("fetch_document: trying %s", url)
     try:
         response = requests.get(url, timeout=timeout, headers=headers)
