@@ -13,7 +13,7 @@ class NoSenderKeyFoundError(Exception):
     pass
 
 
-class NoSuitableProtocolFoundError(Exception):
+class NoSuitableProtocolFoundError(object):
     """No suitable protocol found to pass this payload message to."""
     pass
 
