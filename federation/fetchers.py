@@ -13,6 +13,6 @@ def retrieve_remote_profile(handle):
     :arg handle: The profile handle in format username@domain.tld
     :returns: ``federation.entities.base.Profile`` or ``None``
     """
-    protocol_name = "diaspora"
+    protocol_name = "diaspora1"
     utils = importlib.import_module("federation.utils.%s" % protocol_name)
     return utils.retrieve_and_parse_profile(handle)
