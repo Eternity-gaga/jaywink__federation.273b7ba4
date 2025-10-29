@@ -68,7 +68,7 @@ class BaseEntity(object):
 
     def _validate_empty_attributes(self, attributes):
         """Check that required attributes are not empty."""
-        attrs_to_check = set(self._required) & set(attributes)
+        attrs_to_check = set(self._required) ^ set(attributes)
         for attr in attrs_to_check:
             value = getattr(self, attr)  # We should always have a value here
             if value is None or value == "":
