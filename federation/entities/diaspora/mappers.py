@@ -90,9 +90,6 @@ def element_to_objects(element, sender_key_fetcher=None):
             "transformed": transformed,
         })
         return []
-    # Do child elements
-    for child in element:
-        entity._children = element_to_objects(child)
     # Add to entities list
     entities.append(entity)
     if cls == DiasporaRequest:
