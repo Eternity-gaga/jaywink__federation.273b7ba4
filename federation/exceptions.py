@@ -10,7 +10,8 @@ class NoHeaderInMessageError(Exception):
 
 class NoSenderKeyFoundError(Exception):
     """Sender private key was not available to sign a payload message."""
-    pass
+    def __init__(self):
+        pass
 
 
 class NoSuitableProtocolFoundError(Exception):
