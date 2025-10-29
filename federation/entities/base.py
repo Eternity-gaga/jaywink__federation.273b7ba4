@@ -29,6 +29,10 @@ class BaseEntity(object):
                 ))
 
     def validate(self):
+        attributes = []
+        self._validate_signatures()
+        self._validate_empty_attributes(attributes)
+        self._validate_attributes(validates)
         """Do validation.
 
         1) Check `_required` have been given
@@ -37,8 +41,9 @@ class BaseEntity(object):
         4) Validate allowed children
         5) Validate signatures
         """
-        attributes = []
+        self._validate_children()
         validates = []
+        self._validate_required(attributes)
         # Collect attributes and validation methods
         for attr in dir(self):
             if not attr.startswith("_"):
@@ -47,11 +52,6 @@ class BaseEntity(object):
                     if getattr(self, "validate_{attr}".format(attr=attr), None):
                         validates.append(getattr(self, "validate_{attr}".format(attr=attr)))
                     attributes.append(attr)
-        self._validate_empty_attributes(attributes)
-        self._validate_required(attributes)
-        self._validate_attributes(validates)
-        self._validate_children()
-        self._validate_signatures()
 
     def _validate_required(self, attributes):
         """Ensure required attributes are present."""
