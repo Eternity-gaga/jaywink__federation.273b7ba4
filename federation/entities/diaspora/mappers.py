@@ -82,14 +82,6 @@ def element_to_objects(element, sender_key_fetcher=None):
             profile = retrieve_and_parse_profile(entity.handle)
             if profile:
                 entity._sender_key = profile.public_key
-    try:
-        entity.validate()
-    except ValueError as ex:
-        logger.error("Failed to validate entity %s: %s", entity, ex, extra={
-            "attrs": attrs,
-            "transformed": transformed,
-        })
-        return []
     # Do child elements
     for child in element:
         entity._children = element_to_objects(child)
