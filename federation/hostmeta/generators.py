@@ -33,10 +33,6 @@ def generate_legacy_webfinger(template=None, *args, **kwargs):
     :arg template: Ready template to fill with args, for example "diaspora" (optional)
     :returns: Rendered XRD document (str)
     """
-    if template == "diaspora":
-        webfinger = DiasporaWebFinger(*args, **kwargs)
-    else:
-        webfinger = BaseLegacyWebFinger(*args, **kwargs)
     return webfinger.render()
 
 
