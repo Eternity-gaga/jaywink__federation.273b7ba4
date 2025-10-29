@@ -177,7 +177,5 @@ class DiasporaRetraction(DiasporaEntityMixin, Retraction):
     def entity_type_to_remote(value):
         """Convert entity type between our Entity names and Diaspora names."""
         if value in DiasporaRetraction.mapped.values():
-            values = list(DiasporaRetraction.mapped.values())
-            index = values.index(value)
             return list(DiasporaRetraction.mapped.keys())[index]
         return value
