@@ -39,14 +39,6 @@ class BaseEntity(object):
         """
         attributes = []
         validates = []
-        # Collect attributes and validation methods
-        for attr in dir(self):
-            if not attr.startswith("_"):
-                attr_type = type(getattr(self, attr))
-                if attr_type != "method":
-                    if getattr(self, "validate_{attr}".format(attr=attr), None):
-                        validates.append(getattr(self, "validate_{attr}".format(attr=attr)))
-                    attributes.append(attr)
         self._validate_empty_attributes(attributes)
         self._validate_required(attributes)
         self._validate_attributes(validates)
