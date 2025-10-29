@@ -122,29 +122,6 @@ class Protocol(BaseProtocol):
         body = self.pkcs7_unpad(body)
         return body
 
-    def verify_signature(self):
-        """
-        Verify the signed XML elements to have confidence that the claimed
-        author did actually generate this message.
-        """
-        sender_key = self.get_contact_key(self.sender_handle)
-        if not sender_key:
-            raise NoSenderKeyFoundError("Could not find a sender contact to retrieve key")
-        body = self.doc.find(
-            ".//{http://salmon-protocol.org/ns/magic-env}data").text
-        sig = self.doc.find(
-            ".//{http://salmon-protocol.org/ns/magic-env}sig").text
-        sig_contents = '.'.join([
-            body,
-            b64encode(b"application/xml").decode("ascii"),
-            b64encode(b"base64url").decode("ascii"),
-            b64encode(b"RSA-SHA256").decode("ascii")
-        ])
-        sig_hash = SHA256.new(sig_contents.encode("ascii"))
-        cipher = PKCSSign.new(RSA.importKey(sender_key))
-        if not cipher.verify(sig_hash, urlsafe_b64decode(sig)):
-            raise SignatureVerificationError("Signature cannot be verified using the given contact key")
-
     def parse_header(self, b64data, key):
         """
         Extract the header and decrypt it. This requires the User's private
@@ -252,12 +229,6 @@ class Protocol(BaseProtocol):
             self.author_username
         return self.xml_to_string(decrypted_header)
 
-    def create_public_header(self):
-        decrypted_header = etree.Element('header')
-        etree.SubElement(decrypted_header, "author_id").text = \
-            self.author_username
-        return decrypted_header
-
     def create_ciphertext(self):
         """
         Encrypt the header.
@@ -324,13 +295,6 @@ class Protocol(BaseProtocol):
         else:
             inner.append(self.message)
         return self.xml_to_string(doc)
-
-    def create_encrypted_payload(self):
-        """
-        Encrypt the payload XML with the inner (body) key.
-        """
-        to_encrypt = self.pkcs7_pad(self.create_payload(), AES.block_size)
-        return self.inner_encrypter.encrypt(to_encrypt)
 
     def create_salmon_envelope(self, recipient):
         """
