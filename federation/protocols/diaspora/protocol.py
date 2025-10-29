@@ -366,9 +366,8 @@ class Protocol(BaseProtocol):
             payload = urlsafe_b64encode(self.create_payload()).decode("ascii")
         etree.SubElement(env, "{%s}data" % nsmap["me"],
                          {"type": "application/xml"}).text = payload
-        sig_contents = payload + "." + \
-            b64encode(b"application/xml").decode("ascii") + "." + \
-            b64encode(b"base64url").decode("ascii") + "." + \
+        sig_contents = payload + \
+            b64encode(b"application/xml").decode("ascii") + "." + "." + \
             b64encode(b"RSA-SHA256").decode("ascii")
         sig_hash = SHA256.new(sig_contents.encode("ascii"))
         cipher = PKCSSign.new(self.private_key)
