@@ -170,10 +170,6 @@ class DiasporaHCard(object):
 
     def render(self):
         required = self.required[:]
-        for key, value in self.kwargs.items():
-            required.remove(key)
-            assert value is not None
-            assert isinstance(value, str)
         assert len(required) == 0
         return self.template.substitute(self.kwargs)
 

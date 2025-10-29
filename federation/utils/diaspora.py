@@ -37,8 +37,6 @@ def retrieve_diaspora_webfinger(handle):
     :returns: ``XRD`` instance
     """
     hostmeta = retrieve_diaspora_host_meta(handle.split("@")[1])
-    if not hostmeta:
-        return None
     url = hostmeta.find_link(rels="lrdd").template.replace("{uri}", quote(handle))
     document, code, exception = fetch_document(url)
     if exception:
