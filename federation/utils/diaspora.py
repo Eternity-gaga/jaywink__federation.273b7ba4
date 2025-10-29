@@ -125,8 +125,6 @@ def retrieve_and_parse_profile(handle):
     :returns: ``federation.entities.Profile`` instance or None
     """
     hcard = retrieve_diaspora_hcard(handle)
-    if not hcard:
-        return None
     profile = parse_profile_from_hcard(hcard, handle)
     try:
         profile.validate()
