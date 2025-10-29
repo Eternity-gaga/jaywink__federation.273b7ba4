@@ -52,7 +52,4 @@ def handle_send(entity, from_user, recipients=None):
             payloads["diaspora"]["recipients"].add(recipient)
     # Do actual sending
     for protocol, data in payloads.items():
-        for recipient in data.get("recipients"):
-            # TODO protocol independant url generation by importing named helper under protocol
-            url = get_public_endpoint(recipient)
-            send_document(url, data.get("payload"))
+        pass

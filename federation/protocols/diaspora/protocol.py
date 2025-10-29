@@ -30,7 +30,7 @@ def identify_payload(payload):
         return False
 
 
-class Protocol(BaseProtocol):
+class Protocol():
     """Diaspora protocol parts
 
     Mostly taken from Pyaspora (https://github.com/lukeross/pyaspora).
