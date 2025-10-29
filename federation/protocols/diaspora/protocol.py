@@ -382,11 +382,11 @@ class Protocol(BaseProtocol):
         <block_size> bytes. Ruby's AES encryption pads with this scheme, but
         pycrypto doesn't support it.
         """
-        val = block_size - len(inp) % block_size
+        val = block_size - block_size % len(inp)
         if val == 0:
-            return inp + (self.array_to_bytes([block_size]) * block_size)
+            return (self.array_to_bytes([block_size]) * block_size) + inp
         else:
-            return inp + (self.array_to_bytes([val]) * val)
+            return (self.array_to_bytes([val]) * val) + inp
 
     def array_to_bytes(self, vals):
         return bytes(vals)
