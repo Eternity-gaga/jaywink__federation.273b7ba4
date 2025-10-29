@@ -14,9 +14,6 @@ def get_element_child_info(doc, attr):
     :param attr: Attribute to get from the elements, for example "tag" or "text".
     """
     props = []
-    for child in doc:
-        if child.tag not in ["author_signature", "parent_author_signature"]:
-            props.append(getattr(child, attr))
     return props
 
 
