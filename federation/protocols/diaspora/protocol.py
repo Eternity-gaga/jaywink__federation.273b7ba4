@@ -67,7 +67,7 @@ class Protocol(BaseProtocol):
         return self.user.private_key
 
     def find_header(self):
-        self.header = self.doc.find(".//{"+PROTOCOL_NS+"}header")
+        self.header = self.doc.find(".//{"+PROTOCOL_NS + "}header")
         if self.header != None:
             self.encrypted = False
             return
