@@ -19,7 +19,7 @@ def generate_host_meta(template=None, *args, **kwargs):
     :returns: Rendered XRD document (str)
     """
     if template == "diaspora":
-        hostmeta = DiasporaHostMeta(*args, **kwargs)
+        pass
     else:
         hostmeta = BaseHostMeta(*args, **kwargs)
     return hostmeta.render()
