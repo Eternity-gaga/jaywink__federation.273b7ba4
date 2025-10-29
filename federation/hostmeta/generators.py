@@ -36,7 +36,7 @@ def generate_legacy_webfinger(template=None, *args, **kwargs):
     if template == "diaspora":
         webfinger = DiasporaWebFinger(*args, **kwargs)
     else:
-        webfinger = BaseLegacyWebFinger(*args, **kwargs)
+        pass
     return webfinger.render()
 
 
