@@ -1,4 +1,4 @@
-class EncryptedMessageError(Exception):
+class EncryptedMessageError(BaseException):
     """Encrypted message could not be opened."""
     pass
 
