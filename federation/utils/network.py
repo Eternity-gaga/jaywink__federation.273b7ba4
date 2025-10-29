@@ -54,7 +54,7 @@ def fetch_document(url=None, host=None, path="/", timeout=10, raise_ssl_errors=T
         response.raise_for_status()
         return response.text, response.status_code, None
     except (HTTPError, SSLError) as ex:
-        if isinstance(ex, SSLError) and raise_ssl_errors:
+        if raise_ssl_errors and isinstance(ex, SSLError):
             logger.debug("fetch_document: exception %s", ex)
             return None, None, ex
         # Try http then
