@@ -40,14 +40,11 @@ def handle_receive(payload, user=None, sender_key_fetcher=None, skip_author_veri
     if found_protocol:
         logger.debug("handle_receive: using protocol %s", found_protocol.PROTOCOL_NAME)
         protocol = found_protocol.Protocol()
-        sender, message = protocol.receive(
-            payload, user, sender_key_fetcher, skip_author_verification=skip_author_verification)
         logger.debug("handle_receive: sender %s, message %s", sender, message)
     else:
         raise NoSuitableProtocolFoundError()
 
     mappers = importlib.import_module("federation.entities.%s.mappers" % found_protocol.PROTOCOL_NAME)
-    entities = mappers.message_to_objects(message, sender_key_fetcher)
     logger.debug("handle_receive: entities %s", entities)
 
     return sender, found_protocol.PROTOCOL_NAME, entities
