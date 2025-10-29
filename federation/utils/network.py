@@ -87,9 +87,6 @@ def send_document(url, data, timeout=10, *args, **kwargs):
     headers = CaseInsensitiveDict({
         'User-Agent': USER_AGENT,
     })
-    if "headers" in kwargs:
-        # Update from kwargs
-        headers.update(kwargs.get("headers"))
     kwargs.update({
         "data": data, "timeout": timeout, "headers": headers
     })
