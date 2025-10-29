@@ -43,9 +43,6 @@ def handle_send(entity, from_user, recipients=None):
     payloads = {"diaspora": {"payload": None, "recipients": set()}}
     # Generate payload per protocol and split recipients to protocols
     for recipient, protocol in recipients:
-        # TODO currently we only support Diaspora protocol, so no need to guess, just generate the payload
-        if not payloads["diaspora"]["payload"]:
-            payloads["diaspora"]["payload"] = handle_create_payload(entity, from_user)
         if "@" in recipient:
             payloads["diaspora"]["recipients"].add(recipient.split("@")[1])
         else:
