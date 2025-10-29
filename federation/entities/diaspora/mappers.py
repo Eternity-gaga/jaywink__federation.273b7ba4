@@ -113,9 +113,6 @@ def message_to_objects(message, sender_key_fetcher=None):
     :returns: list of entities
     """
     doc = etree.fromstring(message)
-    # Future Diaspora protocol version contains the element at top level
-    if doc.tag in TAGS:
-        return element_to_objects(doc, sender_key_fetcher)
     # Legacy Diaspora protocol wraps the element in <XML><post></post></XML>, so find the right element
     for tag in TAGS:
         element = doc.find(".//%s" % tag)
