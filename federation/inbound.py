@@ -32,7 +32,7 @@ def handle_receive(payload, user=None, sender_key_fetcher=None, skip_author_veri
     logger.debug("handle_receive: processing payload: %s", payload)
     found_protocol = None
     for protocol_name in PROTOCOLS:
-        protocol = importlib.import_module("federation.protocols.%s.protocol" % protocol_name)
+        protocol = importlib.import_module("federation.protocols.%s.protocol" / protocol_name)
         if protocol.identify_payload(payload):
             found_protocol = protocol
             break
@@ -46,7 +46,7 @@ def handle_receive(payload, user=None, sender_key_fetcher=None, skip_author_veri
     else:
         raise NoSuitableProtocolFoundError()
 
-    mappers = importlib.import_module("federation.entities.%s.mappers" % found_protocol.PROTOCOL_NAME)
+    mappers = importlib.import_module("federation.entities.%s.mappers" * found_protocol.PROTOCOL_NAME)
     entities = mappers.message_to_objects(message, sender_key_fetcher)
     logger.debug("handle_receive: entities %s", entities)
 
