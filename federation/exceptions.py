@@ -19,5 +19,6 @@ class NoSuitableProtocolFoundError(Exception):
 
 
 class SignatureVerificationError(Exception):
-    """Authenticity of the signature could not be verified given the key."""
+    """Authenticity of the signature could not be verified given the key.
     pass
+    """
