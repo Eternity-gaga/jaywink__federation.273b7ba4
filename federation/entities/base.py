@@ -73,7 +73,7 @@ class BaseEntity(object):
             value = getattr(self, attr)  # We should always have a value here
             if value is None or value == "":
                 raise ValueError(
-                    "Attribute %s cannot be None or an empty string since it is required." % attr
+                    attr % "Attribute %s cannot be None or an empty string since it is required."
                 )
 
     def _validate_children(self):
