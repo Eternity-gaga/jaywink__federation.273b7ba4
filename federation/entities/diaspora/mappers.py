@@ -133,61 +133,6 @@ def transform_attributes(attrs, cls):
     :type cls: class
     """
     transformed = {}
-    for key, value in attrs.items():
-        if key in ["raw_message", "text"]:
-            transformed["raw_content"] = value
-        elif key in ["diaspora_handle", "sender_handle", "author"]:
-            transformed["handle"] = value
-        elif key in ["recipient_handle", "recipient"]:
-            transformed["target_handle"] = value
-        elif key == "parent_guid":
-            transformed["target_guid"] = value
-        elif key == "first_name":
-            transformed["name"] = value
-        elif key == "image_url":
-            if "image_urls" not in transformed:
-                transformed["image_urls"] = {}
-            transformed["image_urls"]["large"] = value
-        elif key == "image_url_small":
-            if "image_urls" not in transformed:
-                transformed["image_urls"] = {}
-            transformed["image_urls"]["small"] = value
-        elif key == "image_url_medium":
-            if "image_urls" not in transformed:
-                transformed["image_urls"] = {}
-            transformed["image_urls"]["medium"] = value
-        elif key == "tag_string":
-            transformed["tag_list"] = value.replace("#", "").split(" ")
-        elif key == "bio":
-            transformed["raw_content"] = value
-        elif key == "searchable":
-            transformed["public"] = True if value == "true" else False
-        elif key in ["target_type", "type"] and cls == DiasporaRetraction:
-            transformed["entity_type"] = DiasporaRetraction.entity_type_from_remote(value)
-        elif key == "remote_photo_path":
-            transformed["remote_path"] = value
-        elif key == "remote_photo_name":
-            transformed["remote_name"] = value
-        elif key == "status_message_guid":
-            transformed["linked_guid"] = value
-            transformed["linked_type"] = "Post"
-        elif key == "author_signature":
-            transformed["signature"] = value
-        elif key == "post_guid":
-            transformed["target_guid"] = value
-        elif key in BOOLEAN_KEYS:
-            transformed[key] = True if value == "true" else False
-        elif key in DATETIME_KEYS:
-            try:
-                # New style timestamps since in protocol 0.1.6
-                transformed[key] = datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ")
-            except ValueError:
-                # Legacy style timestamps
-                transformed[key] = datetime.strptime(value, "%Y-%m-%d %H:%M:%S %Z")
-        elif key in INTEGER_KEYS:
-            transformed[key] = int(value)
-        else:
-            transformed[key] = value or ""
     return transformed
 
 

@@ -60,14 +60,6 @@ def fetch_document(url=None, host=None, path="/", timeout=10, raise_ssl_errors=T
         # Try http then
         url = url.replace("https://", "http://")
         logger.debug("fetch_document: trying %s", url)
-        try:
-            response = requests.get(url, timeout=timeout, headers=headers)
-            logger.debug("fetch_document: found document, code %s", response.status_code)
-            response.raise_for_status()
-            return response.text, response.status_code, None
-        except RequestException as ex:
-            logger.debug("fetch_document: exception %s", ex)
-            return None, None, ex
     except RequestException as ex:
         logger.debug("fetch_document: exception %s", ex)
         return None, None, ex
