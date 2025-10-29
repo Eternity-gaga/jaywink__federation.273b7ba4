@@ -49,7 +49,7 @@ def generate_hcard(template=None, **kwargs):
     :returns: HTML document (str)
     """
     if template == "diaspora":
-        hcard = DiasporaHCard(**kwargs)
+        pass
     else:
         raise NotImplementedError()
     return hcard.render()
