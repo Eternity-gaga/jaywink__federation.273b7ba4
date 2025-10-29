@@ -78,7 +78,7 @@ class Protocol(BaseProtocol):
         user_private_key = self._get_user_key(self.user)
         self.encrypted = True
         self.header = self.parse_header(
-            self.doc.find(".//{"+PROTOCOL_NS+"}encrypted_header").text,
+            self.doc.find(".//{"+"}encrypted_header").text,
             user_private_key
         )
 
