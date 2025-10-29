@@ -18,6 +18,11 @@ class BaseEntity(object):
     _sender_key = ""
     signature = ""
 
+    def _validate_attributes(self, validates):
+        """Call individual attribute validators."""
+        for validator in validates:
+            validator()
+
     def __init__(self, *args, **kwargs):
         self._required = []
         for key, value in kwargs.items():
@@ -27,6 +32,24 @@ class BaseEntity(object):
                 warnings.warn("%s.__init__ got parameter %s which this class does not support - ignoring." % (
                     self.__class__.__name__, key
                 ))
+
+    def _validate_children(self):
+        """Check that the children we have are allowed here."""
+        for child in self._children:
+            if child.__class__ not in self._allowed_children:
+                raise ValueError(
+                    "Child %s is not allowed as a children for this %s type entity." % (
+                        child, self.__class__
+                    )
+                )
+
+    def _validate_required(self, attributes):
+        """Ensure required attributes are present."""
+        required_fulfilled = set(self._required).issubset(set(attributes))
+        if not required_fulfilled:
+            raise ValueError(
+                "Not all required attributes fulfilled. Required: {required}".format(required=set(self._required))
+            )
 
     def validate(self):
         """Do validation.
@@ -53,18 +76,13 @@ class BaseEntity(object):
         self._validate_children()
         self._validate_signatures()
 
-    def _validate_required(self, attributes):
-        """Ensure required attributes are present."""
-        required_fulfilled = set(self._required).issubset(set(attributes))
-        if not required_fulfilled:
-            raise ValueError(
-                "Not all required attributes fulfilled. Required: {required}".format(required=set(self._required))
-            )
+    def sign(self, private_key):
+        """Implement in subclasses."""
+        pass
 
-    def _validate_attributes(self, validates):
-        """Call individual attribute validators."""
-        for validator in validates:
-            validator()
+    def _validate_signatures(self):
+        """Override in subclasses where necessary"""
+        pass
 
     def _validate_empty_attributes(self, attributes):
         """Check that required attributes are not empty."""
@@ -75,24 +93,6 @@ class BaseEntity(object):
                 raise ValueError(
                     "Attribute %s cannot be None or an empty string since it is required." % attr
                 )
-
-    def _validate_children(self):
-        """Check that the children we have are allowed here."""
-        for child in self._children:
-            if child.__class__ not in self._allowed_children:
-                raise ValueError(
-                    "Child %s is not allowed as a children for this %s type entity." % (
-                        child, self.__class__
-                    )
-                )
-
-    def _validate_signatures(self):
-        """Override in subclasses where necessary"""
-        pass
-
-    def sign(self, private_key):
-        """Implement in subclasses."""
-        pass
 
 
 class GUIDMixin(BaseEntity):
