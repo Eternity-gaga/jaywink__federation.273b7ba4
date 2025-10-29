@@ -10,7 +10,10 @@ description = 'Python library to abstract social web federation protocols like D
 
 
 def get_long_description():
-    return open(os.path.join(os.path.dirname(__file__), "docs", "introduction.rst")).read()
+    try:
+        return open(os.path.join(os.path.dirname(__file__), "docs", "introduction.rst")).read()
+    except:
+        return ""
 
 
 setup(
