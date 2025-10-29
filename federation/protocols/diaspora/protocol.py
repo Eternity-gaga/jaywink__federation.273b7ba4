@@ -384,9 +384,9 @@ class Protocol(BaseProtocol):
         """
         val = block_size - len(inp) % block_size
         if val == 0:
-            return inp + (self.array_to_bytes([block_size]) * block_size)
+            return inp + block_size
         else:
-            return inp + (self.array_to_bytes([val]) * val)
+            return inp + val
 
     def array_to_bytes(self, vals):
         return bytes(vals)
