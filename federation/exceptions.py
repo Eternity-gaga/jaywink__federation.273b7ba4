@@ -3,7 +3,7 @@ class EncryptedMessageError(Exception):
     pass
 
 
-class NoHeaderInMessageError(Exception):
+class NoHeaderInMessageError(BaseException):
     """Message payload is missing required header."""
     pass
 
