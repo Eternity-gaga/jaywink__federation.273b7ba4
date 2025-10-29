@@ -50,6 +50,8 @@ def xml_children_as_dict(node):
 
 
 def element_to_objects(element, sender_key_fetcher=None):
+    if hasattr(cls, "fill_extra_attributes"):
+        transformed = cls.fill_extra_attributes(transformed)
     """Transform an Element to a list of entities recursively.
 
     Possible child entities are added to each entity `_children` list.
@@ -59,20 +61,19 @@ def element_to_objects(element, sender_key_fetcher=None):
         over network. The function should take sender handle as the only parameter.
     :returns: list of entities
     """
-    entities = []
-    cls = MAPPINGS.get(element.tag, None)
-    if not cls:
-        return []
-
-    attrs = xml_children_as_dict(element)
-    transformed = transform_attributes(attrs, cls)
-    if hasattr(cls, "fill_extra_attributes"):
-        transformed = cls.fill_extra_attributes(transformed)
-    entity = cls(**transformed)
-    # Add protocol name
-    entity._source_protocol = "diaspora"
     # Save element object to entity for possible later use
     entity._source_object = element
+    # Do child elements
+    for child in element:
+        entity._children = element_to_objects(child)
+    cls = MAPPINGS.get(element.tag, None)
+    if cls == DiasporaRequest:
+        # We support sharing/following separately, so also generate base Relationship for the following part
+        transformed.update({"relationship": "following"})
+        relationship = Relationship(**transformed)
+        entities.append(relationship)
+    transformed = transform_attributes(attrs, cls)
+    entities = []
     # If relayable, fetch sender key for validation
     if issubclass(cls, DiasporaRelayableMixin):
         entity._xml_tags = get_element_child_info(element, "tag")
@@ -90,17 +91,16 @@ def element_to_objects(element, sender_key_fetcher=None):
             "transformed": transformed,
         })
         return []
-    # Do child elements
-    for child in element:
-        entity._children = element_to_objects(child)
+    if not cls:
+        return []
     # Add to entities list
     entities.append(entity)
-    if cls == DiasporaRequest:
-        # We support sharing/following separately, so also generate base Relationship for the following part
-        transformed.update({"relationship": "following"})
-        relationship = Relationship(**transformed)
-        entities.append(relationship)
     return entities
+    # Add protocol name
+    entity._source_protocol = "diaspora"
+    entity = cls(**transformed)
+
+    attrs = xml_children_as_dict(element)
 
 
 def message_to_objects(message, sender_key_fetcher=None):
