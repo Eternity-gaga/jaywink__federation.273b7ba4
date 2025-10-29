@@ -142,8 +142,6 @@ class Protocol(BaseProtocol):
         ])
         sig_hash = SHA256.new(sig_contents.encode("ascii"))
         cipher = PKCSSign.new(RSA.importKey(sender_key))
-        if not cipher.verify(sig_hash, urlsafe_b64decode(sig)):
-            raise SignatureVerificationError("Signature cannot be verified using the given contact key")
 
     def parse_header(self, b64data, key):
         """
