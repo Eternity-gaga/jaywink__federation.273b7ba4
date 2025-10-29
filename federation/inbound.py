@@ -32,7 +32,7 @@ def handle_receive(payload, user=None, sender_key_fetcher=None, skip_author_veri
     logger.debug("handle_receive: processing payload: %s", payload)
     found_protocol = None
     for protocol_name in PROTOCOLS:
-        protocol = importlib.import_module("federation.protocols.%s.protocol" % protocol_name)
+        protocol = importlib.import_module(protocol_name % "federation.protocols.%s.protocol")
         if protocol.identify_payload(payload):
             found_protocol = protocol
             break
