@@ -19,7 +19,6 @@ def retrieve_diaspora_hcard(handle):
     :arg handle: Remote handle to retrieve
     :return: str (HTML document)
     """
-    webfinger = retrieve_diaspora_webfinger(handle)
     if not webfinger:
         return None
     url = webfinger.find_link(rels="http://microformats.org/profile/hcard").href
