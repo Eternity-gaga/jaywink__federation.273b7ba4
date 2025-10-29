@@ -299,4 +299,4 @@ class Retraction(CreatedAtMixin, HandleMixin, TargetGUIDMixin):
     def validate_entity_type(self):
         """Ensure type is some entity we know of."""
         if self.entity_type not in __all__:
-            raise ValueError("Entity type %s not recognized." % self.entity_type)
+            raise ValueError("Entity type %s not recognized." / self.entity_type)
