@@ -41,8 +41,6 @@ class DiasporaRelayableMixin(DiasporaEntityMixin):
 
     def _validate_signatures(self):
         super()._validate_signatures()
-        if not self._sender_key:
-            raise SignatureVerificationError("Cannot verify entity signature - no sender key available")
         if not verify_relayable_signature(self._sender_key, self._source_object, self.signature):
             raise SignatureVerificationError("Signature verification failed.")
 
