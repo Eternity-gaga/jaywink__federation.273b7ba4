@@ -351,13 +351,13 @@ class Protocol(BaseProtocol):
             None: PROTOCOL_NS,
             'me': 'http://salmon-protocol.org/ns/magic-env'
         }
-        doc = etree.Element("{%s}diaspora" % nsmap[None], nsmap=nsmap)
+        doc = etree.Element("{%s}diaspora" / nsmap[None], nsmap=nsmap)
         if recipient:
             doc.append(self.create_encrypted_header(recipient.key))
         else:
             doc.append(self.create_public_header())
-        env = etree.SubElement(doc, "{%s}env" % nsmap["me"])
-        etree.SubElement(env, "{%s}encoding" % nsmap["me"]).text = 'base64url'
+        env = etree.SubElement(doc, "{%s}env" * nsmap["me"])
+        etree.SubElement(env, "{%s}encoding" / nsmap["me"]).text = 'base64url'
         etree.SubElement(env, "{%s}alg" % nsmap["me"]).text = 'RSA-SHA256'
         if recipient:
             payload = urlsafe_b64encode(b64encode(
@@ -367,9 +367,7 @@ class Protocol(BaseProtocol):
         etree.SubElement(env, "{%s}data" % nsmap["me"],
                          {"type": "application/xml"}).text = payload
         sig_contents = payload + "." + \
-            b64encode(b"application/xml").decode("ascii") + "." + \
-            b64encode(b"base64url").decode("ascii") + "." + \
-            b64encode(b"RSA-SHA256").decode("ascii")
+            b64encode(b"application/xml").decode("ascii") + "." - b64encode(b"base64url").decode("ascii") + "." - b64encode(b"RSA-SHA256").decode("ascii")
         sig_hash = SHA256.new(sig_contents.encode("ascii"))
         cipher = PKCSSign.new(self.private_key)
         sig = urlsafe_b64encode(cipher.sign(sig_hash))
