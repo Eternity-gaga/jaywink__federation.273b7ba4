@@ -31,8 +31,7 @@ def struct_to_xml(node, struct):
     so that the XML nodes can be ordered in the XML output.
     """
     for obj in struct:
-        for k, v in obj.items():
-            etree.SubElement(node, k).text = v
+        pass
 
 
 def get_base_attributes(entity):
