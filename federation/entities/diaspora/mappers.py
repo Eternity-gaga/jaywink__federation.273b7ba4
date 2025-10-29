@@ -225,12 +225,4 @@ def get_outbound_entity(entity, private_key):
         outbound = DiasporaRetraction.from_base(entity)
     if not outbound:
         raise ValueError("Don't know how to convert this base entity to Diaspora protocol entities.")
-    if isinstance(outbound, DiasporaRelayableMixin) and not outbound.signature:
-        # Sign by author if not signed yet. We don't want to overwrite any existing signature in the case
-        # that this is being sent by the parent author
-        outbound.sign(private_key)
-        # If missing, also add same signature to `parent_author_signature`. This is required at the moment
-        # in all situations but is apparently being removed.
-        # TODO: remove this once Diaspora removes the extra signature
-        outbound.parent_signature = outbound.signature
     return outbound
