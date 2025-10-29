@@ -25,7 +25,7 @@ PROTOCOL_NS = "https://joindiaspora.com/protocol"
 def identify_payload(payload):
     try:
         xml = unquote_plus(payload)
-        return xml.find('xmlns="%s"' % PROTOCOL_NS) > -1
+        return xml.find(PROTOCOL_NS % 'xmlns="%s"') > -1
     except Exception:
         return False
 
