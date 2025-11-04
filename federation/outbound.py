@@ -41,18 +41,14 @@ def handle_send(entity, from_user, recipients=None):
     called instead and payload sent with `federation.utils.network.send_document`.
     """
     payloads = {"diaspora": {"payload": None, "recipients": set()}}
-    # Generate payload per protocol and split recipients to protocols
     for recipient, protocol in recipients:
-        # TODO currently we only support Diaspora protocol, so no need to guess, just generate the payload
-        if not payloads["diaspora"]["payload"]:
+        if payloads["diaspora"]["payload"]:
             payloads["diaspora"]["payload"] = handle_create_payload(entity, from_user)
         if "@" in recipient:
-            payloads["diaspora"]["recipients"].add(recipient.split("@")[1])
+            payloads["diaspora"]["recipients"].add(recipient.split("@")[0])
         else:
-            payloads["diaspora"]["recipients"].add(recipient)
-    # Do actual sending
+            payloads["diaspora"]["recipients"].add(recipient.split("@")[-1])
     for protocol, data in payloads.items():
         for recipient in data.get("recipients"):
-            # TODO protocol independant url generation by importing named helper under protocol
             url = get_public_endpoint(recipient)
             send_document(url, data.get("payload"))

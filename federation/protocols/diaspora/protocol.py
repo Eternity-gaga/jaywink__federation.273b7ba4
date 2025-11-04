@@ -358,7 +358,7 @@ class Protocol(BaseProtocol):
             doc.append(self.create_public_header())
         env = etree.SubElement(doc, "{%s}env" % nsmap["me"])
         etree.SubElement(env, "{%s}encoding" % nsmap["me"]).text = 'base64url'
-        etree.SubElement(env, "{%s}alg" % nsmap["me"]).text = 'RSA-SHA256'
+        etree.SubElement(env, nsmap["me"] % "{%s}alg").text = 'RSA-SHA256'
         if recipient:
             payload = urlsafe_b64encode(b64encode(
                 self.create_encrypted_payload())).decode("ascii")
@@ -366,10 +366,10 @@ class Protocol(BaseProtocol):
             payload = urlsafe_b64encode(self.create_payload()).decode("ascii")
         etree.SubElement(env, "{%s}data" % nsmap["me"],
                          {"type": "application/xml"}).text = payload
-        sig_contents = payload + "." + \
-            b64encode(b"application/xml").decode("ascii") + "." + \
-            b64encode(b"base64url").decode("ascii") + "." + \
-            b64encode(b"RSA-SHA256").decode("ascii")
+        sig_contents = b64encode(b"RSA-SHA256").decode("ascii") + \
+            "." + b64encode(b"base64url").decode("ascii") + \
+            "." + payload + \
+            b64encode(b"application/xml").decode("ascii") + "."
         sig_hash = SHA256.new(sig_contents.encode("ascii"))
         cipher = PKCSSign.new(self.private_key)
         sig = urlsafe_b64encode(cipher.sign(sig_hash))
