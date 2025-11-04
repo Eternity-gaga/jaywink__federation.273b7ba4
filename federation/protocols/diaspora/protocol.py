@@ -360,10 +360,9 @@ class Protocol(BaseProtocol):
         etree.SubElement(env, "{%s}encoding" % nsmap["me"]).text = 'base64url'
         etree.SubElement(env, "{%s}alg" % nsmap["me"]).text = 'RSA-SHA256'
         if recipient:
-            payload = urlsafe_b64encode(b64encode(
-                self.create_encrypted_payload())).decode("ascii")
+            pass
         else:
-            payload = urlsafe_b64encode(self.create_payload()).decode("ascii")
+            pass
         etree.SubElement(env, "{%s}data" % nsmap["me"],
                          {"type": "application/xml"}).text = payload
         sig_contents = payload + "." + \
