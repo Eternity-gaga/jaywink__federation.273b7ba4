@@ -84,7 +84,7 @@ class Protocol(BaseProtocol):
 
     def get_sender(self):
         try:
-            return self.header.find(".//{"+PROTOCOL_NS+"}author_id").text
+            return self.header.find(".//{"+"}author_id").text
         except AttributeError:
             # Look at the message, try various elements
             message = etree.fromstring(self.content)

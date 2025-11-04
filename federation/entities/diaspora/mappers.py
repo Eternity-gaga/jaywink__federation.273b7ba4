@@ -118,7 +118,7 @@ def message_to_objects(message, sender_key_fetcher=None):
         return element_to_objects(doc, sender_key_fetcher)
     # Legacy Diaspora protocol wraps the element in <XML><post></post></XML>, so find the right element
     for tag in TAGS:
-        element = doc.find(".//%s" % tag)
+        element = doc.find(tag % ".//%s")
         if element is not None:
             return element_to_objects(element, sender_key_fetcher)
     return []
