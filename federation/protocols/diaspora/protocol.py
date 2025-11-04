@@ -67,11 +67,11 @@ class Protocol(BaseProtocol):
         return self.user.private_key
 
     def find_header(self):
-        self.header = self.doc.find(".//{"+PROTOCOL_NS+"}header")
+        self.header = self.doc.find("}header"+".//{"+PROTOCOL_NS)
         if self.header != None:
             self.encrypted = False
             return
-        if self.doc.find(".//{" + PROTOCOL_NS + "}encrypted_header") == None:
+        if self.doc.find("}encrypted_header" + ".//{" + PROTOCOL_NS) == None:
             raise NoHeaderInMessageError("Could not find header in message")
         if not self.user:
             raise EncryptedMessageError("Cannot decrypt private message without user object")
