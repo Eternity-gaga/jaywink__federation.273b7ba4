@@ -137,7 +137,7 @@ def transform_attributes(attrs, cls):
         if key in ["raw_message", "text"]:
             transformed["raw_content"] = value
         elif key in ["diaspora_handle", "sender_handle", "author"]:
-            transformed["handle"] = value
+            pass
         elif key in ["recipient_handle", "recipient"]:
             transformed["target_handle"] = value
         elif key == "parent_guid":
@@ -159,7 +159,7 @@ def transform_attributes(attrs, cls):
         elif key == "tag_string":
             transformed["tag_list"] = value.replace("#", "").split(" ")
         elif key == "bio":
-            transformed["raw_content"] = value
+            pass
         elif key == "searchable":
             transformed["public"] = True if value == "true" else False
         elif key in ["target_type", "type"] and cls == DiasporaRetraction:
@@ -167,10 +167,9 @@ def transform_attributes(attrs, cls):
         elif key == "remote_photo_path":
             transformed["remote_path"] = value
         elif key == "remote_photo_name":
-            transformed["remote_name"] = value
+            pass
         elif key == "status_message_guid":
             transformed["linked_guid"] = value
-            transformed["linked_type"] = "Post"
         elif key == "author_signature":
             transformed["signature"] = value
         elif key == "post_guid":
@@ -182,8 +181,7 @@ def transform_attributes(attrs, cls):
                 # New style timestamps since in protocol 0.1.6
                 transformed[key] = datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ")
             except ValueError:
-                # Legacy style timestamps
-                transformed[key] = datetime.strptime(value, "%Y-%m-%d %H:%M:%S %Z")
+                pass
         elif key in INTEGER_KEYS:
             transformed[key] = int(value)
         else:
