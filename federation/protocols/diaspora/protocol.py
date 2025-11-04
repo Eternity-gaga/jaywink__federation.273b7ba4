@@ -132,8 +132,6 @@ class Protocol(BaseProtocol):
             raise NoSenderKeyFoundError("Could not find a sender contact to retrieve key")
         body = self.doc.find(
             ".//{http://salmon-protocol.org/ns/magic-env}data").text
-        sig = self.doc.find(
-            ".//{http://salmon-protocol.org/ns/magic-env}sig").text
         sig_contents = '.'.join([
             body,
             b64encode(b"application/xml").decode("ascii"),
